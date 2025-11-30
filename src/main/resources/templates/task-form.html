@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>タスク追加</title>
+</head>
+<body>
+	<h1>新しいタスクを追加</h1>
+
+	<form th:action="@{/tasks}" th:object="${task}" method="post">
+
+	    <label>タイトル：</label>
+	    <input type="text" th:field="*{title}" required>
+	    <br><br>
+
+	    <label>説明：</label>
+	    <textarea th:field="*{description}"></textarea>
+	    <br><br>
+
+	    <label>期限日：</label>
+	    <input type="date" th:field="*{dueDate}">
+	    <br><br>
+
+	    <label>ステータス：</label>
+	    <select th:field="*{status}">
+	        <option value="TODO">TODO</option>
+	        <option value="IN_PROGRESS">進行中</option>
+	        <option value="DONE">完了</option>
+	    </select>
+	    <br><br>
+
+	    <button type="submit">登録</button>
+	</form>
+
+	<br>
+	<a href="/tasks">← タスク一覧に戻る</a>
+</body>
+</html>

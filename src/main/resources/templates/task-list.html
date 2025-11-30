@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>タスク一覧</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>タスク一覧</h1>
+	<a href="/tasks/new">＋ 新規タスク追加</a>
+	<br><br>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>タイトル</th>
+				<th>説明</th>
+				<th>期限</th>
+				<th>ステータス</th>
+				<th>削除</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="task:${tasks}">
+				<td th:text="${task.id}"></td>
+				<td th:text="${task.title}"></td>
+				<td th:text="${task.description}"></td>
+				<td th:text="${task.dueDate}"></td>
+				<td th:text="${task.status}"></td>
+				<td>
+				    <a th:href="@{|/tasks/${task.id}/edit|}">編集</a>
+				</td>
+				<td>
+				    <form th:action="@{|/tasks/${task.id}/delete|}" method="post" 
+				          onsubmit="return confirm('本当に削除しますか？');">
+				        <button type="submit">削除</button>
+				    </form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
