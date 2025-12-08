@@ -30,7 +30,11 @@ public class TaskController {
 
     @GetMapping("/tasks")
     public String listTasks(Model model) {
-        List<Task> tasks = taskRepository.findAll();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        User user = userRepository.findByUsername(auth.getName()).orElseThrow(() -> new RuntimeException("User not found"));
+    	
+    	List<Task> tasks = taskRepository.findByUser(user);
+
         model.addAttribute("tasks", tasks);
         return "task-list"; // Thymeleaf テンプレート名
     }
